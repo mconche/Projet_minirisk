@@ -57,7 +57,7 @@ void minirisc_decode_and_execute(minirisc_t *mr)
 			break;
 		}
 
-		case 0X03: // JAL
+		case 0X03: // JALe
 		{
 			uint32_t rd= (str >> 7) & 0X1F;             
 			uint32_t offset = (str >> 11) & 0X1FFFFE;      
@@ -535,7 +535,7 @@ void minirisc_decode_and_execute(minirisc_t *mr)
 			break;
 	
 		}
-		case 0X27: // AND
+		case 0X27: // EBREAK
 		{
 			mr -> halt = 1; 
 			break;
@@ -577,7 +577,7 @@ void minirisc_decode_and_execute(minirisc_t *mr)
 			uint32_t rd= (str >> 7) & 0X1F;
 			if (mr -> regs[rs2] == 0)
 				mr -> regs[rd]= -1;  
-			else if ( mr ->regs[rs1]== -(1 << 31) && mr ->regs[rs2] == -1)
+			else if ( mr ->regs[rs1]== -1*(1 << 31) && mr ->regs[rs2] == -1)
 				mr -> regs[rd]= -(1 << 31); 
 			else
 				 mr -> regs[rd]= mr->regs[rs1] /mr->regs[rs2]; 
@@ -628,7 +628,7 @@ void minirisc_decode_and_execute(minirisc_t *mr)
 
 int minirisc_run(minirisc_t *mr)
 {
-	while (mr -> halt ==0)
+	while ((mr -> halt) ==0)
 	{
 		minirisc_fetch(mr);
 		minirisc_decode_and_execute(mr) ; 
